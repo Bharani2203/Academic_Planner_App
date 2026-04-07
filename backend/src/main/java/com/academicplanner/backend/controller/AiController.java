@@ -196,9 +196,7 @@ public class AiController {
     }
 
     private Exam getOwnedExam(User user, Long examId) {
-        return examRepository.findById(examId)
-                .filter(exam -> Objects.equals(exam.getUser().getId(), user.getId()))
-                .orElse(null);
+        return examRepository.findByIdAndUser(examId, user).orElse(null);
     }
 
     private List<String> getNoteSnippets(Exam exam) {

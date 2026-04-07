@@ -21,7 +21,6 @@ public class ExamResource {
 
     private String type;
 
-    @Lob
     @Column(columnDefinition = "TEXT")
     private String url;
 

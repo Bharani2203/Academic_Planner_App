@@ -2,6 +2,7 @@ package com.academicplanner.backend.repository;
 
 import com.academicplanner.backend.model.Assignment;
 import com.academicplanner.backend.model.User;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -13,12 +14,16 @@ import java.util.List;
 import java.util.Optional;
 
 public interface AssignmentRepository extends JpaRepository<Assignment, Long> {
+    @EntityGraph(attributePaths = "course")
     List<Assignment> findByUser(User user);
 
+    @EntityGraph(attributePaths = "course")
     List<Assignment> findByUserAndIsArchivedFalse(User user);
 
+    @EntityGraph(attributePaths = "course")
     List<Assignment> findByUserAndCourse(User user, com.academicplanner.backend.model.Course course);
 
+    @EntityGraph(attributePaths = "course")
     Optional<Assignment> findByIdAndUser(Long id, User user);
 
     @Modifying

@@ -75,9 +75,7 @@ public class ExamController {
             return null;
         }
 
-        return examRepository.findById(id)
-                .filter(exam -> Objects.equals(exam.getUser().getId(), user.getId()))
-                .orElse(null);
+        return examRepository.findByIdAndUser(id, user).orElse(null);
     }
 
     private List<Map<String, Object>> toExamNotes(Exam exam) {
@@ -153,8 +151,8 @@ public class ExamController {
             @PathVariable Long id,
             @RequestBody Map<String, Object> body) {
         User user = getUser(ud);
-        Optional<Exam> found = examRepository.findById(id);
-        if (found.isEmpty() || !Objects.equals(found.get().getUser().getId(), user.getId())) {
+        Optional<Exam> found = examRepository.findByIdAndUser(id, user);
+        if (found.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
 
@@ -200,8 +198,8 @@ public class ExamController {
 
     private ResponseEntity<?> deleteExamInternal(UserDetails ud, Long id) {
         User user = getUser(ud);
-        Optional<Exam> found = examRepository.findById(id);
-        if (found.isEmpty() || !Objects.equals(found.get().getUser().getId(), user.getId())) {
+        Optional<Exam> found = examRepository.findByIdAndUser(id, user);
+        if (found.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
 
@@ -218,8 +216,8 @@ public class ExamController {
             @PathVariable Long id,
             @RequestBody Map<String, Object> body) {
         User user = getUser(ud);
-        Optional<Exam> found = examRepository.findById(id);
-        if (found.isEmpty() || !Objects.equals(found.get().getUser().getId(), user.getId())) {
+        Optional<Exam> found = examRepository.findByIdAndUser(id, user);
+        if (found.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
 
